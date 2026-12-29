@@ -228,6 +228,26 @@ h1 {
   max-width: 46ch
 }
 
+.bul {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  max-width: 52ch;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--mute)
+}
+
+.bul li {
+  padding: 8px 0;
+  border-top: 1px solid var(--line)
+}
+
+.bul strong {
+  color: var(--ink);
+  font-weight: 600
+}
+
 .skills {
   list-style: none;
   margin: 0;
@@ -527,9 +547,9 @@ h1 {
 
   <!-- ABOUT: HTML -->
   <section class="panel about" id="about" hidden>
-    <div class="tile"><h3>Perspective</h3><p>What is complex to build does not have to be complex to use. I started as a mechanical engineer, and designing how people experience a product changed how I built it. Engineering and design are two sides of the same coin, and I make decisions informed by both.</p></div>
+    <div class="tile"><h3>Perspective</h3><p>Complex to build doesn’t have to mean complex to use. I started in mechanical engineering, and designing how people experience a product changed how I build it.</p></div>
     <div class="tile"><h3>Approach</h3><p>I refine technical systems into intuitive user workflows. I study how people use a product, find where they struggle, and revise until the system absorbs the complexity instead of the user.</p></div>
-    <div class="tile"><h3>Availability</h3><p>I am completing my Masters in Computer Science at Georgia Tech remotely, please reach out to discuss availability.</p></div>
+    <div class="tile"><h3>Availability</h3><p>I’m completing my M.S. in Computer Science at Georgia Tech remotely (expected 2027). Reach out to discuss availability.</p></div>
     <div class="tile"><h3>Contact</h3><p class="links"><a href="https://www.linkedin.com/in/colleenfulton" target="_blank" rel="noopener">LinkedIn</a></p></div>
   </section>
 
@@ -558,27 +578,40 @@ const L = t => t === "ai" ? "AI workflows" : t,
 
 // EXPERIENCE entries, newest first. Fields:
 //   r = role/degree   c = organization   y = years   d = one-line description
+//   b = bullets: all show by default, a selected tag filters them, as [text, [tags]]
 //   s = skills shown under it, each as [label, [tags it belongs to]]
 // A skill only shows when the active filter tag is in its list.
 const EXP = [{
   r: "Mechanical Engineer II",
   c: "SharkNinja",
-  y: "2026 to now",
-  d: "Supporting next generation of automated espresso machines from concept through mass production.",
+  y: "2026–present",
+  d: "Supporting the next generation of automated espresso machines, from concept through mass production.",
+  b: [
+    ["Lead system-level testing on each build, turning performance data into mechanical design decisions", ["mechanical"]],
+    ["Shape automation control flow with cross-functional teams, bridging mechanical behavior and software logic", ["software","robotics","mechanical"]],
+    ["Use Claude to analyze test data, streamline workflows, and build test software", ["ai","software"]],
+    ["Translate consumer feedback into UI flow and ergonomic improvements for machines in development", ["design"]],
+    ["Explore and iterate on new product concepts with SOLIDWORKS and Bambu 3D printers", ["mechanical","design"]]
+  ],
   s: [
     ["Performance Testing", ["mechanical"]],
     ["Automation", ["mechanical", "robotics", "software"]],
-    ["Claude", ["ai", "software"]],
-    ["CAD", ["mechanical"]]
+    ["AI-assisted prototyping", ["ai", "software"]],
+    ["Interface design", ["design"]], ["SOLIDWORKS", ["mechanical"]]
   ]
 }, {
   r: "UI Designer, Contractor",
   c: "Autodesk",
   y: "2025",
   d: "Designed an application for the Autodesk Robotics Lab, contributing to research in human-robot interaction.",
+  b: [
+    ["Designed and prototyped experimental robotics software in Cursor, connecting workcell setup, visual programming, digital-twin simulation, and hardware operation", ["design","ai","software","robotics"]],
+    ["Collaborated with cross-functional teams to integrate the backend, enabling control of a real robot arm", ["software","robotics"]],
+    ["Trained on Fusion 360 CAM, CNC operation, and a range of maker space machines and tooling", ["mechanical"]]
+  ],
   s: [
     ["Interface design", ["design"]],
-    ["Cursor", ["ai", "software", "design"]],
+    ["AI-assisted prototyping", ["ai", "software", "design"]],
     ["Robotics", ["robotics", "software"]],
     ["CAD", ["mechanical"]]
   ]
@@ -586,7 +619,12 @@ const EXP = [{
   r: "M.S. Computer Science",
   c: "Georgia Tech",
   y: "2024 to 2027",
-  d: "Focused in Human-Computer Interaction.",
+  d: "Concentration in Human-Computer Interaction.",
+  b: [
+    ["<strong>Design:</strong> Human-Computer Interaction, Mobile and Ubiquitous Computing", ["design"]],
+    ["<strong>Software:</strong> Software Development Process, Analytics Modeling", ["software"]],
+    ["<strong>Robotics:</strong> AI Techniques for Robotics", ["robotics","ai","software"]]
+  ],
   s: [
     ["HCI", ["design"]],
     ["Algorithms", ["software"]],
@@ -597,6 +635,10 @@ const EXP = [{
   c: "Self-employed",
   y: "2023 to 2024",
   d: "Engineering and design work for independent clients, including automated agricultural equipment and mobile software design.",
+  b: [
+    ["<strong>Agricultural vehicle startup:</strong> Engineered a detachable mechanism enabling autonomous pick-up for an electric vehicle, validated with MATLAB kinematic analysis", ["mechanical","robotics"]],
+    ["<strong>Writers Gadget:</strong> Reimagined a cross-platform story-planning app with a small developer team, making character and world creation 18% more efficient", ["design","software"]]
+  ],
   s: [
     ["Mechanical design", ["mechanical"]],
     ["CAD", ["mechanical"]],
@@ -607,9 +649,17 @@ const EXP = [{
   c: "DEKA Research",
   y: "2021 to 2023",
   d: "Led the development of a medical product from concept to FDA submission.",
+  b: [
+    ["Led design for part of a medical device assembly while also serving as Project Coordinator", ["mechanical"]],
+    ["Cut assembly time 49% by designing automated fixtures with custom control boxes and control flows", ["mechanical","robotics","software"]],
+    ["Built SOLIDWORKS CAD packages of 300+ components for additive and subtractive manufacturing", ["mechanical"]],
+    ["Authored 40+ test case reports defining requirements and evaluating performance against ISO standards for FDA submission", ["mechanical"]],
+    ["Named an inventor on project patents", ["mechanical"]],
+    ["As an intern (2019–2020), automated assembly with a Denso robot arm and helped deliver a fully functional demo unit", ["robotics","mechanical"]]
+  ],
   s: [
     ["Project Coordination", ["mechanical"]],
-    ["CAD", ["mechanical"]],
+    ["SOLIDWORKS", ["mechanical"]],
     ["Performance Testing", ["mechanical"]],
     ["Automation", ["mechanical", "software", "robotics"]]
   ]
@@ -617,7 +667,13 @@ const EXP = [{
   r: "B.S. Mechanical Engineering",
   c: "Rose-Hulman",
   y: "2017 to 2021",
-  d: "Focused in Robotics Engineering.",
+  d: "Concentration in Robotics Engineering.",
+  b: [
+    ["<strong>Robotics:</strong> Mobile Robotics, Robot Dynamics and Control, Mechatronic Systems", ["robotics"]],
+    ["<strong>Design:</strong> Design for Manufacturing, Machine Component Design, Computer-Aided Design and Manufacturing", ["mechanical"]],
+    ["<strong>Engineering core:</strong> Statics and Materials, Thermodynamics, Fluids, Statistics", ["mechanical"]],
+    ["<strong>Software:</strong> Java, Software Development", ["software"]]
+  ],
   s: [
     ["Robotics", ["robotics"]],
     ["Mechanical design", ["mechanical"]],
@@ -627,8 +683,10 @@ const EXP = [{
 }];
 
 // Figures for articles. Each image file sits in the same folder as this page.
-const WORKFLOW_FIG = `<figure><img src="assets/workflow.svg" alt="Diagram of my design workflow with Claude" loading="lazy"><figcaption></figcaption></figure>`;
-const FILTERING_FIG = `<figure><img src="assets/filtering.svg" alt="Diagram showing exposed vs filtered tags" loading="lazy"><figcaption></figcaption></figure>`;
+const WORKFLOW_FIG = `<figure><img src="assets/workflow.svg" alt="Diagram of my design workflow with Claude" loading="lazy"><figcaption>My design workflow with Claude.</figcaption></figure>`;
+const FILTERING_FIG = `<figure><img src="assets/filtering.svg" alt="Diagram showing exposed vs filtered tags" loading="lazy"><figcaption>Exposed tags compared with a hidden filter.</figcaption></figure>`;
+
+const STAGES_FIG = `<figure><picture><source media="(max-width: 600px)" srcset="assets/robotcell-stages-mobile.svg"><img src="assets/robotcell-stages.svg" alt="Four stages: Workcell, define the equipment. Programming, order the actions. Simulation, verify the program. Operation, run on hardware." loading="lazy"></picture></figure>`;
 
 // PROJECTS (shown in the right rail). Fields:
 //   id = URL name (#/portfolio)   n = short name (tab label)   t = title   tg = tags
@@ -649,28 +707,29 @@ const ARTS = [{
     ["The problem", "I needed a portfolio that captured a broad range of experience and showed how each step built on the last."],
     ["The workflow", ["I used Claude Design to turn my Figma wireframes into medium-fidelity mockups, then worked through filtering concepts and formatting adjustments in iterative rounds.", WORKFLOW_FIG]],
     ["Design decisions", ["<strong>Filtering to show range.</strong> I wanted visitors to be able to highlight specific topics as a way to show recurring skills across my career. I started with a standard dropdown filter because it’s a recognizable feature. However, a brief user test taught me that nothing prompts a visitor to view the filter options without a clear goal to do so. Surfacing the filters as tags above my experience makes them visible and quick to use. The visitor can easily filter by skill across both my experience and my projects.", FILTERING_FIG, "<strong>Airy and minimal.</strong> As this platform grows with more experiences and projects, I wanted to balance the technical content with a light, minimal design. Large margins and a centered main view keep the content from feeling crowded, and projects close automatically when another tab is selected so the page stays uncluttered."]],
-    ["Where Claude missed", "Claude interpreted my filtering idea differently than I intended, defaulting to traditional filtering features and template portfolio structure, which took several rounds of tuning. Because each prompt was handled on its own, priorities I set earlier faded unless I restated them, so I was constantly having to mention the features that mattered most."],
-    ["What I would do differently", "This workflow worked best when I gave Claude a clear visual reference and worst when I relied on repeated prompting. In upcoming projects, I will start with a design document to keep priorities from drifting and reduce the number of iterations spent tuning the same design. Overall, Claude Design was an incredible tool to explore design approaches and get to a functional prototype quickly."]
+    ["Where iteration was needed", "Claude interpreted my filtering idea differently than I intended, defaulting to traditional filtering features and template portfolio structure, which took several rounds of tuning. Because each prompt was handled on its own, priorities I set earlier faded unless I restated them, so I was constantly having to mention the features that mattered most."],
+    ["What I would do differently", "This workflow worked best when I gave Claude a clear visual reference and worst when I relied on repeated prompting. In upcoming projects, I will start with a design document to keep priorities from drifting and reduce the number of iterations spent tuning the same design. Overall, Claude Design helped me explore design approaches and reach a functional prototype quickly."]
   ]
 },{
   id: "robotcell",
   n: "Robot workcell",
   t: "From CAD to moving robot",
-  tg: ["software", "robotics", "ai"],
-  m: "Exploring human-robot interactions with Autodesk.",
+  tg: ["software", "robotics", "design", "ai"],
+  m: "Designing experimental robotics software at Autodesk.",
   y: "2025",
   tl: "Figma, Cursor, Python",
   b: [
-    ["The problem", "Setting up a robot workcell usually means moving across several tools. At the Autodesk Robotics Lab, I explored what it would look like if one software could guide a workcell from CAD to a running program, in support of the lab’s research into human-robot interaction. I can’t share the details, but I can share the general workflow I explored and what it would enable for the user."],
+    ["The problem", "Setting up a robot workcell usually means moving between several tools. At the Autodesk Robotics Lab, I explored how a single application could guide a user from CAD to a running program, supporting the lab’s research in human-robot interaction. The details are confidential, but the general workflow shows what it would make possible."],
     ["Four stages", [
-      "The complexity of robot integration came down to four stages. Each guides the user through the tasks needed to move on to the next.",
-      "<strong>Workcell.</strong> Users associate tasks with models, such as defining the reach of a robot arm or visualizing a camera’s field of view. Objects defined with a purpose can be referenced in the next stage.",
-      "<strong>Programming.</strong> To generalize across specializations, I explored visual programming that resembles a diagram. Each block holds the parameters for an action and surfaces its script, so users can build custom blocks. Together, the blocks form a hierarchy of actions for each device.",
-      "<strong>Simulation.</strong> That hierarchy becomes a timeline. A digital twin lets users verify the program’s behavior and catch collisions before anything moves.",
-      "<strong>Operation.</strong> Once the program is verified, users connect to the hardware and operate the arm. They can step through the sequence or run the complete program."
+      "I organized robot integration into four stages, each preparing what the next one needs.",
+      STAGES_FIG,
+      "<strong>Workcell.</strong> Users give models a purpose, such as defining a robot arm’s reach or a camera’s field of view, so later stages can reference them.",
+      "<strong>Programming.</strong> To work across specializations, I explored diagram-style visual programming. Each block holds an action’s parameters and exposes its script, so users can build custom blocks. Together, the blocks form a hierarchy of actions for each device.",
+      "<strong>Simulation.</strong> The hierarchy becomes a timeline, and a digital twin lets users verify behavior and catch collisions before anything moves.",
+      "<strong>Operation.</strong> Users connect to the hardware, then step through the sequence or run the full program."
     ]],
-    ["The hardest parts to capture", "Visual programming and simulation carried the most weight in the application, and they were the hardest to simplify. Both are feature rich for a reason, so the question was less what to remove than when to surface each feature. Cursor made this practical. I used it to iterate through functional prototypes until simplicity and feature discovery were balanced."],
-    ["A working prototype", "This interface was a functional prototype, not a mockup. It operated a real robot arm, and connecting a frontend to hardware of this scale meant every step, timing, and control had to hold up outside the screen."]
+    ["The hardest parts to simplify", "Visual programming and simulation carried the most weight. Both are feature-rich for a reason, so the question was less what to remove than when to surface each feature. I used Cursor to iterate on functional prototypes until simplicity and discoverability felt balanced."],
+    ["A working prototype", "I designed the interface in Cursor, then collaborated on integrating it with the backend. The result was a functional prototype, not a mockup: it operated a real robot arm. Connecting a frontend to hardware meant every step, control, and timing had to hold up beyond the screen."]
   ]
 },{
   id: "healthgraph",
@@ -681,8 +740,8 @@ const ARTS = [{
   y: "2026",
   tl: "Figma, Claude Code",
   b: [
-    ["The problem", "Wearable health data is often split across separate cards and scores, which hides how the metrics affect each other. I wanted to explore whether an embedded network graph could reveal those relationships directly and enable user to access to focused insights. "],
-    ["The workflow", "I am building this in two stages. Exploring the interface in Figma first, deciding which metrics become nodes and how the detail panels behaves on hover. Then I am planning to use Claude Code to turn the design into a working prototype that runs locally and pulls data from my own Oura Ring through the Oura API."],
+    ["The problem", "Wearable health data is often split across separate cards and scores, which hides how the metrics affect each other. I wanted to explore whether an embedded network graph could reveal those relationships directly and help users find focused insights."],
+    ["The workflow", "I am building this in two stages. Exploring the interface in Figma first, deciding which metrics become nodes and how the detail panels behave on hover. Then I am planning to use Claude Code to turn the design into a working prototype that runs locally and pulls data from my own Oura Ring through the Oura API."],
     ["Where it stands", "<strong>This project is in progress.</strong> The next steps are to finish the data connection, refine how the graph handles real values, and test whether people can read the relationships without explanation."]
   
   ]
@@ -745,8 +804,9 @@ function chips() {
 function tiles() {
   $("#tiles").innerHTML = EXP.map(e => {
     const sk = e.s.filter(x => !tag || x[1].includes(tag));
-    if (!sk.length) return "";
-    return `<div class="tile"><div><h3>${e.r}</h3><div class="meta">${e.c}, ${e.y}</div></div><div><p>${e.d}</p><ul class="skills">${sk.map(x=>`<li>${x[0]}</li>`).join("")}</ul></div></div>`
+    const bl = (e.b || []).filter(x => !tag || x[1].includes(tag));
+    if (!sk.length && !bl.length) return "";
+    return `<div class="tile"><div><h3>${e.r}</h3><div class="meta">${e.c}, ${e.y}</div></div><div><p>${e.d}</p><ul class="skills">${sk.map(x=>`<li>${x[0]}</li>`).join("")}</ul>${bl.length?`<ul class="bul">${bl.map(x=>`<li>${x[0]}</li>`).join("")}</ul>`:""}</div></div>`
   }).join("");
 }
 
