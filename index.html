@@ -537,7 +537,7 @@ h1 {
   <!-- Tabs (Experience, About, open project): built by render() -->
   <div class="tabs" role="tablist" id="tabs"></div>
 
-  <p class="intro" id="intro">Designing products that make complex tasks feel simple.</p>
+  <p class="intro" id="intro">Five years of experience across engineering and technical interface design. Designing products that make complex tasks feel simple.</p>
 
   <!-- EXPERIENCE: filter tags + tiles, both built from the EXP list in the script -->
   <section class="panel" id="exp">
@@ -547,9 +547,9 @@ h1 {
 
   <!-- ABOUT: HTML -->
   <section class="panel about" id="about" hidden>
-    <div class="tile"><h3>Perspective</h3><p>Complex to build doesn’t have to mean complex to use. I started in mechanical engineering, and designing how people experience a product changed how I build it.</p></div>
+    <div class="tile"><h3>Perspective</h3><p>What is complex to build does not have to be complex to use. As an engineer, I found that designing for how people experience a product changed how I built it. Engineering and design are two sides of the same coin, decisions should be informed by both.</p></div>
     <div class="tile"><h3>Approach</h3><p>I refine technical systems into intuitive user workflows. I study how people use a product, find where they struggle, and revise until the system absorbs the complexity instead of the user.</p></div>
-    <div class="tile"><h3>Availability</h3><p>I’m completing my M.S. in Computer Science at Georgia Tech remotely (expected 2027). Reach out to discuss availability.</p></div>
+    <div class="tile"><h3>Availability</h3><p>I am completing my Masters in Computer Science at Georgia Tech remotely and am open to opportunities.</p></div>
     <div class="tile"><h3>Contact</h3><p class="links"><a href="https://www.linkedin.com/in/colleenfulton" target="_blank" rel="noopener">LinkedIn</a></p></div>
   </section>
 
@@ -584,15 +584,8 @@ const L = t => t === "ai" ? "AI workflows" : t,
 const EXP = [{
   r: "Mechanical Engineer II",
   c: "SharkNinja",
-  y: "2026–present",
-  d: "Supporting the next generation of automated espresso machines, from concept through mass production.",
-  b: [
-    ["Lead system-level testing on each build, turning performance data into mechanical design decisions", ["mechanical"]],
-    ["Shape automation control flow with cross-functional teams, bridging mechanical behavior and software logic", ["software","robotics","mechanical"]],
-    ["Use Claude to analyze test data, streamline workflows, and build test software", ["ai","software"]],
-    ["Translate consumer feedback into UI flow and ergonomic improvements for machines in development", ["design"]],
-    ["Explore and iterate on new product concepts with SOLIDWORKS and Bambu 3D printers", ["mechanical","design"]]
-  ],
+  y: "2026 to now",
+  d: "Supporting the design & development of automated espresso machines from concept through mass production.",
   s: [
     ["Performance Testing", ["mechanical"]],
     ["Automation", ["mechanical", "robotics", "software"]],
@@ -705,31 +698,10 @@ const ARTS = [{
   // c: "assets/cover-simple.svg",
   b: [
     ["The problem", "I needed a portfolio that captured a broad range of experience and showed how each step built on the last."],
-    ["The workflow", ["I used Claude Design to turn my Figma wireframes into medium-fidelity mockups, then worked through filtering concepts and formatting adjustments in iterative rounds.", WORKFLOW_FIG]],
-    ["Design decisions", ["<strong>Filtering to show range.</strong> I wanted visitors to be able to highlight specific topics as a way to show recurring skills across my career. I started with a standard dropdown filter because it’s a recognizable feature. However, a brief user test taught me that nothing prompts a visitor to view the filter options without a clear goal to do so. Surfacing the filters as tags above my experience makes them visible and quick to use. The visitor can easily filter by skill across both my experience and my projects.", FILTERING_FIG, "<strong>Airy and minimal.</strong> As this platform grows with more experiences and projects, I wanted to balance the technical content with a light, minimal design. Large margins and a centered main view keep the content from feeling crowded, and projects close automatically when another tab is selected so the page stays uncluttered."]],
-    ["Where iteration was needed", "Claude interpreted my filtering idea differently than I intended, defaulting to traditional filtering features and template portfolio structure, which took several rounds of tuning. Because each prompt was handled on its own, priorities I set earlier faded unless I restated them, so I was constantly having to mention the features that mattered most."],
-    ["What I would do differently", "This workflow worked best when I gave Claude a clear visual reference and worst when I relied on repeated prompting. In upcoming projects, I will start with a design document to keep priorities from drifting and reduce the number of iterations spent tuning the same design. Overall, Claude Design helped me explore design approaches and reach a functional prototype quickly."]
-  ]
-},{
-  id: "robotcell",
-  n: "Robot workcell",
-  t: "From CAD to moving robot",
-  tg: ["software", "robotics", "design", "ai"],
-  m: "Designing experimental robotics software at Autodesk.",
-  y: "2025",
-  tl: "Figma, Cursor, Python",
-  b: [
-    ["The problem", "Setting up a robot workcell usually means moving between several tools. At the Autodesk Robotics Lab, I explored how a single application could guide a user from CAD to a running program, supporting the lab’s research in human-robot interaction. The details are confidential, but the general workflow shows what it would make possible."],
-    ["Four stages", [
-      "I organized robot integration into four stages, each preparing what the next one needs.",
-      STAGES_FIG,
-      "<strong>Workcell.</strong> Users give models a purpose, such as defining a robot arm’s reach or a camera’s field of view, so later stages can reference them.",
-      "<strong>Programming.</strong> To work across specializations, I explored diagram-style visual programming. Each block holds an action’s parameters and exposes its script, so users can build custom blocks. Together, the blocks form a hierarchy of actions for each device.",
-      "<strong>Simulation.</strong> The hierarchy becomes a timeline, and a digital twin lets users verify behavior and catch collisions before anything moves.",
-      "<strong>Operation.</strong> Users connect to the hardware, then step through the sequence or run the full program."
-    ]],
-    ["The hardest parts to simplify", "Visual programming and simulation carried the most weight. Both are feature-rich for a reason, so the question was less what to remove than when to surface each feature. I used Cursor to iterate on functional prototypes until simplicity and discoverability felt balanced."],
-    ["A working prototype", "I designed the interface in Cursor, then collaborated on integrating it with the backend. The result was a functional prototype, not a mockup: it operated a real robot arm. Connecting a frontend to hardware meant every step, control, and timing had to hold up beyond the screen."]
+    ["The workflow", ["I used Claude Design to turn my Figma wireframes into medium-fidelity mockups, then worked through filtering concepts and formatting in iterative rounds to produce a high fidelity output.", WORKFLOW_FIG]],
+    ["Design decisions", ["<strong>1. Filtering to show range.</strong> I wanted visitors to be able to highlight specific topics as a way to show recurring skills across my career. I started with a standard dropdown filter because it’s a recognizable feature. However, a brief user test taught me that nothing prompts a visitor to view the filter options without a clear goal to do so. Surfacing the filters as tags above my experience makes them visible and quick to use. The visitor can easily filter by skill across both my experience and my projects.", FILTERING_FIG, "<strong>2. Airy design.</strong> As this platform grows with more experiences and projects, I wanted to balance the technical content with open space. Large margins and a centered main view keep the content from feeling crowded, and projects close automatically when another tab is selected so the page stays uncluttered."]],
+    ["Where Claude missed", "Claude interpreted my filtering idea differently than I intended, defaulting to traditional filtering features and template portfolio structure, which took several rounds of tuning. Because each prompt was handled on its own, priorities I set earlier faded unless I restated them, so I was constantly having to mention the features that mattered most."],
+    ["What I would do differently", "This workflow worked best when I gave Claude a clear visual reference and worst when I relied on repeated prompting. In upcoming projects, I will start with a design document to keep priorities from drifting and reduce the number of iterations spent tuning the same design. Overall, Claude Design was an incredible tool to explore design approaches and get to a functional prototype quickly."]
   ]
 },{
   id: "healthgraph",
