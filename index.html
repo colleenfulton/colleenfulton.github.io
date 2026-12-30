@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Colleen Fulton, product design engineer. Experience across robotics, consumer products, and design software.">
 <title>Colleen Fulton, Product Design Engineer</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;500&display=swap" rel="stylesheet">
@@ -14,32 +15,32 @@
    All colors and the serif font live here. Change a color once
    and it updates everywhere.
    --bg page, --ink text, --mute secondary text, --line borders,
-   --tint soft fills, --acc accent (purple), --atint accent fill
+   --tint soft fills, --acc accent (fern green), --atint accent fill
    ============================================================ */
 :root {
   /* keeps content clear of phone notches and system bars */
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   --serif: "Newsreader", Georgia, serif;
-  --bg: #F5F4F2;
-  --ink: #211E26;
-  --mute: #6F6B70;
-  --line: #E6E3DF;
-  --tint: #EEECE8;
-  --acc: #7261A0;
-  --atint: #ECE8F1
+  --bg: #F4F4EF;
+  --ink: #1F241F;
+  --mute: #666C64;
+  --line: #E1E3DA;
+  --tint: #EAECE3;
+  --acc: #4A6248;
+  --atint: #E5EADF
 }
 
 /* Dark theme: follows the visitor's system setting */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #17161B;
-    --ink: #ECEBF1;
-    --mute: #A3A0AF;
-    --line: #2C2A33;
-    --tint: #212027;
-    --acc: #B4A8E0;
-    --atint: #2B2837
+    --bg: #0A0D0A;
+    --ink: #E9ECE5;
+    --mute: #9CA398;
+    --line: #222922;
+    --tint: #131713;
+    --acc: #A3BC9B;
+    --atint: #182018
   }
 }
 
@@ -239,13 +240,17 @@ h1 {
 }
 
 .bul li {
-  padding: 8px 0;
-  border-top: 1px solid var(--line)
+  padding: 5px 0
 }
 
-.bul strong {
-  color: var(--ink);
-  font-weight: 600
+.bul strong,
+.artview strong {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px
 }
 
 .skills {
@@ -352,24 +357,7 @@ h1 {
   border-radius: 0 6px 6px 0
 }
 
-/* Credit line pinned to the bottom of the rail */
-.by {
-  margin-top: auto;
-  padding-top: 32px;
-  font-size: 12.5px;
-  color: var(--mute);
-  text-align: right
-}
-
-.by a {
-  color: inherit;
-  text-underline-offset: 3px
-}
-
-.by a:hover {
-  color: var(--acc)
-}
-
+/* Logo pinned to the bottom right; changes color on hover */
 /* ============================================================
    9. ARTICLE VIEW (a project opened from the rail)
    ============================================================ */
@@ -452,15 +440,11 @@ h1 {
   margin-top: 8px
 }
 
-/* Images (cover and figures) fill the article width */
+/* Figures fill the article width */
 .artview img {
   display: block;
   width: 100%;
   height: auto
-}
-
-.cover {
-  border-radius: 8px
 }
 
 /* Previous / Next links at the bottom of an article */
@@ -561,7 +545,6 @@ h1 {
 <nav class="rail" aria-label="Projects">
   <h2 id="count"></h2>
   <div id="arts"></div>
-  <p class="by">Designed with <a href="#/portfolio">Claude Design</a></p>
 </nav>
 </div>
 
@@ -637,7 +620,7 @@ const EXP = [{
   d: "Engineering and design work for independent clients, including automated agricultural equipment and mobile software design.",
   b: [
     ["<strong>Agricultural vehicle startup:</strong> Engineered a detachable mechanism enabling autonomous pick-up for an electric vehicle, validated with MATLAB kinematic analysis", ["mechanical","robotics"]],
-    ["<strong>Writers Gadget:</strong> Reimagined a cross-platform story-planning app with a small developer team, making character and world creation 18% more efficient", ["design","software"]]
+    ["<strong>Writers Gadget:</strong> Reimagined a cross-platform story-planning app with a small developer team, cutting the time users took to create characters and worlds by 18% in timed comparisons", ["design","software"]]
   ],
   s: [
     ["Mechanical design", ["mechanical"]],
@@ -648,9 +631,9 @@ const EXP = [{
   r: "Mechanical Engineer",
   c: "DEKA Research",
   y: "2021 to 2023",
-  d: "Led the development of a medical product from concept to FDA submission.",
+  d: "Developed part of a medical device subassembly for a product taken from concept to FDA submission.",
   b: [
-    ["Led design for part of a medical device assembly while also serving as Project Coordinator", ["mechanical"]],
+    ["Owned all design and development for my portion of the subassembly while also serving as Project Coordinator", ["mechanical"]],
     ["Cut assembly time 49% by designing automated fixtures with custom control boxes and control flows", ["mechanical","robotics","software"]],
     ["Built SOLIDWORKS CAD packages of 300+ components for additive and subtractive manufacturing", ["mechanical"]],
     ["Authored 40+ test case reports defining requirements and evaluating performance against ISO standards for FDA submission", ["mechanical"]],
@@ -691,26 +674,9 @@ const STAGES_FIG = `<figure><picture><source media="(max-width: 600px)" srcset="
 // PROJECTS (shown in the right rail). Fields:
 //   id = URL name (#/portfolio)   n = short name (tab label)   t = title   tg = tags
 //   m = one-line summary (rail + under the title)   y = year   tl = tools
-//   c = cover image file (optional)
 //   b = body, a list of [heading, text]. text can be one string or a list of
 //       paragraphs. A string starting with "<figure" is inserted as-is (use it for images).
 const ARTS = [{
-  id: "portfolio",
-  n: "Portfolio workflow",
-  t: "Designing a portfolio with Claude",
-  tg: ["design", "ai"],
-  m: "How I used Claude Design to turn Figma wireframes into a working portfolio.",
-  y: "2026",
-  tl: "Claude Design, Figma",
-  // c: "assets/cover-simple.svg",
-  b: [
-    ["The problem", "I needed a portfolio that captured a broad range of experience and showed how each step built on the last."],
-    ["The workflow", ["I used Claude Design to turn my Figma wireframes into medium-fidelity mockups, then worked through filtering concepts and formatting adjustments in iterative rounds.", WORKFLOW_FIG]],
-    ["Design decisions", ["<strong>Filtering to show range.</strong> I wanted visitors to be able to highlight specific topics as a way to show recurring skills across my career. I started with a standard dropdown filter because it’s a recognizable feature. However, a brief user test taught me that nothing prompts a visitor to view the filter options without a clear goal to do so. Surfacing the filters as tags above my experience makes them visible and quick to use. The visitor can easily filter by skill across both my experience and my projects.", FILTERING_FIG, "<strong>Airy and minimal.</strong> As this platform grows with more experiences and projects, I wanted to balance the technical content with a light, minimal design. Large margins and a centered main view keep the content from feeling crowded, and projects close automatically when another tab is selected so the page stays uncluttered."]],
-    ["Where iteration was needed", "Claude interpreted my filtering idea differently than I intended, defaulting to traditional filtering features and template portfolio structure, which took several rounds of tuning. Because each prompt was handled on its own, priorities I set earlier faded unless I restated them, so I was constantly having to mention the features that mattered most."],
-    ["What I would do differently", "This workflow worked best when I gave Claude a clear visual reference and worst when I relied on repeated prompting. In upcoming projects, I will start with a design document to keep priorities from drifting and reduce the number of iterations spent tuning the same design. Overall, Claude Design helped me explore design approaches and reach a functional prototype quickly."]
-  ]
-},{
   id: "robotcell",
   n: "Robot workcell",
   t: "From CAD to moving robot",
@@ -730,6 +696,21 @@ const ARTS = [{
     ]],
     ["The hardest parts to simplify", "Visual programming and simulation carried the most weight. Both are feature-rich for a reason, so the question was less what to remove than when to surface each feature. I used Cursor to iterate on functional prototypes until simplicity and discoverability felt balanced."],
     ["A working prototype", "I designed the interface in Cursor, then collaborated on integrating it with the backend. The result was a functional prototype, not a mockup: it operated a real robot arm. Connecting a frontend to hardware meant every step, control, and timing had to hold up beyond the screen."]
+  ]
+},{
+  id: "portfolio",
+  n: "Portfolio workflow",
+  t: "Designing a portfolio with Claude",
+  tg: ["design", "ai"],
+  m: "How I used Claude Design to turn Figma wireframes into a working portfolio.",
+  y: "2026",
+  tl: "Claude Design, Figma",
+  b: [
+    ["The problem", "I needed a portfolio that captured a broad range of experience and showed how each step built on the last."],
+    ["The workflow", ["I used Claude Design to turn my Figma wireframes into medium-fidelity mockups, then worked through filtering concepts and formatting adjustments in iterative rounds.", WORKFLOW_FIG]],
+    ["Design decisions", ["<strong>Filtering to show range.</strong> I wanted visitors to be able to highlight specific topics as a way to show recurring skills across my career. I started with a standard dropdown filter because it’s a recognizable feature. However, a brief user test taught me that nothing prompts a visitor to view the filter options without a clear goal to do so. Surfacing the filters as tags above my experience makes them visible and quick to use. The visitor can easily filter by skill across both my experience and my projects.", FILTERING_FIG, "<strong>Airy and minimal.</strong> As this platform grows with more experiences and projects, I wanted to balance the technical content with a light, minimal design. Large margins and a centered main view keep the content from feeling crowded, and projects close automatically when another tab is selected so the page stays uncluttered."]],
+    ["Where iteration was needed", "Claude interpreted my filtering idea differently than I intended, defaulting to traditional filtering features and template portfolio structure, which took several rounds of tuning. Because each prompt was handled on its own, priorities I set earlier faded unless I restated them, so I was constantly having to mention the features that mattered most."],
+    ["What I would do differently", "This workflow worked best when I gave Claude a clear visual reference and worst when I relied on repeated prompting. In upcoming projects, I will start with a design document to keep priorities from drifting and reduce the number of iterations spent tuning the same design. Overall, Claude Design helped me explore design approaches and reach a functional prototype quickly."]
   ]
 },{
   id: "healthgraph",
@@ -825,7 +806,6 @@ function article(a) {
     n = l[i + 1];
   $("#art").innerHTML = `<article class="artview"><h2 tabindex="-1">${a.t}</h2><p class="sum">${a.m}</p>
  <dl class="det">${[["Year",a.y],["Topics",a.tg.map(lab).join(", ")],["Tools",a.tl]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
- ${a.c?`<img class="cover" src="${a.c}" alt="${a.t} cover" loading="lazy">`:""}
  ${a.b.map(([h,t])=>`<h3>${h}</h3>${[].concat(t).map(x=>x.startsWith("<figure")?x:`<p>${x}</p>`).join("")}`).join("")}
  <nav class="pn" aria-label="More projects">${p?`<button data-id="${p.id}"><small>Previous</small>${p.t}</button>`:"<span></span>"}${n?`<button class="r" data-id="${n.id}"><small>Next</small>${n.t}</button>`:"<span></span>"}</nav></article>`;
 }
